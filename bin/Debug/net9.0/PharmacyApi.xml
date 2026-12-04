@@ -1,0 +1,511 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>PharmacyApi</name>
+    </assembly>
+    <members>
+        <member name="M:PharmacyApi.Controllers.InventoryController.GetAll(System.Threading.CancellationToken)">
+            <summary>Lists inventory transactions ordered from newest to oldest.</summary>
+            <remarks>
+            Example response:
+            <code>
+            [
+              { 
+                "id": 53, 
+                "productName": "Paracetamol 500mg", 
+                "quantity": 2, 
+                "transactionType": "Sale", 
+                "createdBy": "admin", 
+                "createdAt": "2026-11-30T10:15:00Z" 
+              }
+            ]
+            </code>
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.InventoryController.GetById(System.Int32,System.Threading.CancellationToken)">
+            <summary>Gets detailed information for one inventory transaction.</summary>
+            <param name="id">The unique inventory transaction identifier.</param>
+            <remarks>
+            Example response:
+            <code>
+            { 
+                "id": 53, 
+                "productId": 101, 
+                "productName": "Paracetamol 500mg", 
+                "barcode": "6290000001012", 
+                "quantity": 2, 
+                "type": "Sale", 
+                "referenceNumber": "SALE-20261130-A1B2C3", 
+                "productBatchId": 44, 
+                "adjustmentReasonName": null, 
+                "batchExpireDate": "2027-12-31", 
+                "notes": "Sale of 2 units from batch 44", 
+                "createdBy": "admin", 
+                "createdAt": "2026-11-30T10:15:00Z" 
+            }
+            </code>
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.InventoryController.GetDashboard(System.Threading.CancellationToken)">
+            <summary>Gets inventory totals and product-level dashboard information.</summary>
+            <remarks>
+            Example response:
+            <code>
+            { 
+                "totalInventoryValue": 225.00, 
+                "totalStock": 98, 
+                "totalProductCount": 1, 
+                "products": 
+                [
+                    { 
+                        "id": 101, 
+                            "batchId": 44, 
+                            "name": "Paracetamol 500mg", 
+                            "scientificName": "Acetaminophen", 
+                            "barcode": "6290000001012", 
+                            "company": "National Pharma", 
+                            "productType": "Tablets", 
+                            "unitOfMeasurement": "Box", 
+                            "description": "Pain reliever", 
+                            "buyingPrice": 2.25, 
+                            "sellingPrice": 3.50, 
+                            "stockQuantity": 98, 
+                            "minStockLevel": 10, 
+                            "needPrescription": false, 
+                            "expireDate": "2027-12-31" 
+                        }
+                ] 
+            }
+            </code>
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.InventoryController.AdjustStock(PharmacyApi.Contracts.Inventory.AdjustStockRequest,System.Threading.CancellationToken)">
+            <summary>Adds or deducts stock and records an inventory transaction.</summary>
+            <remarks>
+            Example input:
+            <code>
+            { 
+                "productId": 101,
+                "productBatchId": 44, 
+                "reasonId": 2, 
+                "amountToBeAdjusted": 12, 
+                "adjustmentType": 1, 
+                "notes": "Opening stock correction" 
+            }
+            </code>
+            On success, this endpoint returns HTTP 204 with no response body.
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.InventoryController.Sell(PharmacyApi.Contracts.Inventory.SellRequest,System.Threading.CancellationToken)">
+            <summary>Sells a quantity of a product identified by barcode.</summary>
+            <remarks>
+            Example input:
+            <code>
+            { 
+                "barcode": "6290000001012", 
+                "quantity": 2 
+            }
+            </code>
+            On success, this endpoint returns HTTP 204 with no response body.
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.LookupController.GetProductTypes(System.Threading.CancellationToken)">
+            <summary>Lists product types and their product counts.</summary>
+            <remarks>
+            Example response: 
+            <code>
+            [
+                { 
+                    "id": 1, 
+                    "name": "Tablets", 
+                    "count": 12 
+                }
+            ]
+            </code>
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.LookupController.CreateProductType(PharmacyApi.Contracts.ProductType.ProductTypeRequest,System.Threading.CancellationToken)">
+            <summary>Creates a product type.</summary>
+            <remarks>
+            Example input: 
+            <code>
+            { 
+                "name": "Tablets" 
+            }
+            </code>. 
+            On success, returns HTTP 200 with no response body.</remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.LookupController.UpdateProductType(System.Int32,PharmacyApi.Contracts.ProductType.ProductTypeRequest,System.Threading.CancellationToken)">
+            <summary>Updates a product type.</summary>
+            <param name="id">The unique product type identifier.</param>
+            <remarks>
+            Example input:
+            <code>
+            { 
+                "name": "Capsules" 
+            }
+            </code>. 
+            On success, returns HTTP 204 with no response body.</remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.LookupController.DeleteProductType(System.Int32,System.Threading.CancellationToken)">
+            <summary>Soft-deactivates a product type.</summary>
+            <param name="id">The unique product type identifier.</param>
+            <remarks>
+            On success, returns HTTP 204 with no response body.
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.LookupController.GetCompanies(System.Threading.CancellationToken)">
+            <summary>Lists all companies.</summary>
+            <remarks>
+            Example response: 
+            <code>
+            [
+                { 
+                    "id": 1, 
+                    "name": "National Pharma", 
+                    "phone": "+970599000000", 
+                    "address": "Ramallah, Palestine" 
+                }
+            ]
+            </code>
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.LookupController.CreateCompany(PharmacyApi.Contracts.Company.CompanyRequest,System.Threading.CancellationToken)">
+            <summary>Creates a company.</summary>
+            <remarks>
+            Example input: 
+            <code>
+            { 
+                "name": "National Pharma", 
+                "phone": "+970599000000", 
+                "address": "Ramallah, Palestine" }
+            </code>. 
+            On success, returns HTTP 200 with no response body.
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.LookupController.UpdateCompany(System.Int32,PharmacyApi.Contracts.Company.CompanyRequest,System.Threading.CancellationToken)">
+            <summary>Updates a company.</summary>
+            <param name="id">The unique company identifier.</param>
+            <remarks>
+            Example input: 
+            <code>
+            { 
+                "name": "National Pharma", 
+                "phone": "+970599000000", 
+                "address": "Al-Bireh, Palestine" 
+            }
+            </code>. 
+            On success, returns HTTP 204 with no response body.
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.LookupController.DeleteCompany(System.Int32,System.Threading.CancellationToken)">
+            <summary>Soft-deactivates a company.</summary>
+            <param name="id">The unique company identifier.</param>
+            <remarks>
+            On success, returns HTTP 204 with no response body.
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.LookupController.GetAllUnitsOfMeasurement(System.Threading.CancellationToken)">
+            <summary>Lists all units of measurement.</summary>
+            <remarks>
+            Example response: 
+            <code>
+            [
+                { 
+                    "id": 1, 
+                    "name": "Box" 
+                }
+            ]
+            </code>
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.LookupController.CreateUnitOfMeasurement(PharmacyApi.Contracts.UnitOfMeasurement.UnitOfMeasurementRequest,System.Threading.CancellationToken)">
+            <summary>Creates a unit of measurement.</summary>
+            <remarks>
+            Example input: 
+            <code>
+            { 
+                "name": "Box" 
+            }
+            </code>
+            On success, returns HTTP 200 with no response body.
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.LookupController.UpdateUnitOfMeasurement(System.Int32,PharmacyApi.Contracts.UnitOfMeasurement.UnitOfMeasurementRequest,System.Threading.CancellationToken)">
+            <summary>Updates a unit of measurement.</summary>
+            <param name="id">The unique unit of measurement identifier.</param>
+            <remarks>
+            Example input: 3
+            <code>
+            { 
+                "name": "Tablet" 
+            }
+            </code>
+            On success, returns HTTP 204 with no response body.
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.LookupController.DeleteUnitOfMeasurement(System.Int32,System.Threading.CancellationToken)">
+            <summary>Soft-deactivates a unit of measurement.</summary>
+            <param name="id">The unique unit of measurement identifier.</param>
+            <remarks>
+            On success, returns HTTP 204 with no response body.
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.LookupController.GetAdjustmentReason(System.Threading.CancellationToken)">
+            <summary>Lists available stock adjustment reasons.</summary>
+            <remarks>
+            Example response: 
+            <code>
+            [
+                { 
+                    "id": 1, 
+                    "name": "Expired stock" 
+                },
+                { 
+                    "id": 2, 
+                    "name": "Inventory correction" 
+                }
+            ]
+            </code>
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.ProductBatchController.Add(PharmacyApi.Contracts.ProductBatch.AddBatchRequest,System.Threading.CancellationToken)">
+            <summary>Creates an additional batch for an existing product.</summary>
+            <remarks>
+            Example input:
+            <code>
+            { 
+                "quantity": 100, 
+                "expireDate": "2027-12-31", 
+                "productionDate": "2026-11-30", 
+                "productId": 101 
+            }
+            </code>
+            On success, this endpoint returns HTTP 204 with no response body.
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.ProductController.GetAll(System.Threading.CancellationToken)">
+            <summary>Lists all active products.</summary>
+            <remarks>
+            Example response: 
+            <code>
+            [
+                { 
+                    "id": 101, 
+                    "batchId": 44, 
+                    "name": 
+                    "Paracetamol 500mg", 
+                    "scientificName": 
+                    "Acetaminophen", 
+                    "barcode": 
+                    "6290000001012", 
+                    "company": 
+                    "National Pharma", 
+                    "productType": 
+                    "Tablets", 
+                    "unitOfMeasurement": "Box", 
+                    "description": "Pain reliever", 
+                    "buyingPrice": 2.25, 
+                    "sellingPrice": 3.50, 
+                    "stockQuantity": 98, 
+                    "minStockLevel": 10, 
+                    "needPrescription": false, 
+                    "expireDate": "2027-12-31" 
+                }
+            ]
+            </code>
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.ProductController.Get(System.Int32,System.Threading.CancellationToken)">
+            <summary>Gets one active product by identifier.</summary>
+            <param name="id">The unique product identifier.</param>
+            <remarks>
+            Example response: 
+            <code>
+            { 
+                "id": 101, 
+                "batchId": 44, 
+                "name": "Paracetamol 500mg", 
+                "scientificName": "Acetaminophen", 
+                "barcode": "6290000001012", 
+                "company": "National Pharma", 
+                "productType": "Tablets", 
+                "unitOfMeasurement": "Box", 
+                "description": "Pain reliever", 
+                "buyingPrice": 2.25, 
+                "sellingPrice": 3.50, 
+                "stockQuantity": 98, 
+                "minStockLevel": 10, 
+                "needPrescription": false, 
+                "expireDate": "2027-12-31" 
+            }
+            </code>
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.ProductController.Create(PharmacyApi.Contracts.Product.ProductRequest,System.Threading.CancellationToken)">
+            <summary>Creates a product and an initial stock batch.</summary>
+            <remarks>
+            Example input:
+            <code>
+            { 
+                "name": "Paracetamol 500mg", 
+                "scientificName": "Acetaminophen", 
+                "barcode": "6290000001012", 
+                "description": "Pain reliever and fever reducer", 
+                "buyingPrice": 2.25, 
+                "sellingPrice": 3.50, 
+                "needPrescription": false, 
+                "stockQuantity": 100, 
+                "minStockLevel": 10, 
+                "productTypeId": 1, 
+                "companyId": 1, 
+                "unitOfMeasurementId": 1, 
+                "expireDate": "2027-12-31", 
+                "productionDate": "2026-11-30" 
+            }
+            </code>
+            
+            Example response:
+            <code>
+            { 
+                "id": 101, 
+                "batchId": 44, 
+                "name": "Paracetamol 500mg", 
+                "scientificName": "Acetaminophen", 
+                "barcode": "6290000001012", 
+                "company": "National Pharma", 
+                "productType": "Tablets", 
+                "unitOfMeasurement": "Box", 
+                "description": "Pain reliever and fever reducer", 
+                "buyingPrice": 2.25, 
+                "sellingPrice": 3.50, 
+                "stockQuantity": 100, 
+                "minStockLevel": 10, 
+                "needPrescription": false, 
+                "expireDate": "2027-12-31" 
+            }
+            </code>
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.ProductController.Delete(System.Int32,System.Threading.CancellationToken)">
+            <summary>Soft-deactivates a product.</summary>
+            <param name="id">The unique product identifier.</param>
+            <remarks>
+            On success, this endpoint returns HTTP 204 with no response body.
+            </remarks>
+        </member>
+        <member name="M:PharmacyApi.Controllers.ProductController.Search(System.String,System.Threading.CancellationToken)">
+            <summary>Searches products by name, scientific name, or exact barcode.</summary>
+            <param name="searchTerm">The text to match. Example: <c>Paracetamol</c>.</param>
+            <remarks>
+            Example response: 
+            <code>
+            [
+                { 
+                    "id": 101, 
+                    "name": 
+                    "Paracetamol 500mg", 
+                    "stockQuantity": 98 
+                }
+            ]
+            </code>
+            </remarks>
+        </member>
+        <member name="T:PharmacyApi.DataBase.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PharmacyApi.DataBase.Migrations.AddScientificNameToProduct">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddScientificNameToProduct.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddScientificNameToProduct.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddScientificNameToProduct.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PharmacyApi.DataBase.Migrations.AddValidations">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddValidations.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddValidations.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddValidations.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PharmacyApi.DataBase.Migrations.AddNeedPrescriptionToProduct">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddNeedPrescriptionToProduct.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddNeedPrescriptionToProduct.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddNeedPrescriptionToProduct.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PharmacyApi.DataBase.Migrations.AppliedSoftDelete">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AppliedSoftDelete.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AppliedSoftDelete.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AppliedSoftDelete.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PharmacyApi.DataBase.Migrations.AddExpireDateProduct">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddExpireDateProduct.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddExpireDateProduct.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddExpireDateProduct.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PharmacyApi.DataBase.Migrations.AddTransactionFlow">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddTransactionFlow.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddTransactionFlow.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddTransactionFlow.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PharmacyApi.DataBase.Migrations.ModifiedInventoryTransaction">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.ModifiedInventoryTransaction.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.ModifiedInventoryTransaction.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.ModifiedInventoryTransaction.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

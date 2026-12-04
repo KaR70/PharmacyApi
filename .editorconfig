@@ -1,0 +1,19 @@
+# Top-most EditorConfig file
+root = true
+
+[*.cs]
+# Force file-scoped namespaces (no curly braces)
+csharp_style_namespace_declarations = file_scoped:suggestion
+
+# Define private fields symbol group
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+
+# Define naming style: camelCase with a leading underscore
+dotnet_naming_style.underscore_prefix.required_prefix = _
+dotnet_naming_style.underscore_prefix.capitalization = camel_case
+
+# Enforce the rule on private fields
+dotnet_naming_rule.private_fields_with_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_with_underscore.style = underscore_prefix
+dotnet_naming_rule.private_fields_with_underscore.severity = suggestion
