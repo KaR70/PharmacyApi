@@ -181,4 +181,28 @@ public class InventoryService(ApplicationDbContext context) : IInventoryService
 
         return Result.Success();
     }
+
+    // public async Task<Result> PurchaseAsync(PurchaseRequest request, CancellationToken cancellationToken)
+    // {
+    //     foreach (var item in request.Items)
+    //     {
+    //         var productId = await _context.Products
+    //             .AsNoTracking()
+    //             .Select(x => x.Id)
+    //             .FirstOrDefaultAsync(x => x == item.Id, cancellationToken: cancellationToken);
+
+    //         if(productId == 0)
+    //             return Result.Failure(ProductErrors.NotFound);
+
+    //         if(await _context.ProductBatches.FirstOrDefaultAsync(x => x.Id == item.Id && x.ExpireDate == item.ExpireDate, cancellationToken) is { } productBatch)
+    //         {
+    //             productBatch.Quantity += item.Count;
+                
+    //             var transaction = new InventoryTransaction
+    //             {
+                    
+    //             }
+    //         }
+    //     }
+    // }
 }

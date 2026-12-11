@@ -172,3 +172,4 @@
 /home/kar70/API_Projects/PharmacyApi/obj/Debug/net9.0/PharmacyApi.pdb
 /home/kar70/API_Projects/PharmacyApi/obj/Debug/net9.0/PharmacyApi.genruntimeconfig.cache
 /home/kar70/API_Projects/PharmacyApi/obj/Debug/net9.0/ref/PharmacyApi.dll
+/home/kar70/API_Projects/PharmacyApi/obj/Debug/net9.0/PharmacyApi.sourcelink.json

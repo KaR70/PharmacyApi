@@ -507,5 +507,17 @@
         <member name="M:PharmacyApi.DataBase.Migrations.ModifiedInventoryTransaction.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
             <inheritdoc />
         </member>
+        <member name="T:PharmacyApi.DataBase.Migrations.AddSupplierAndPayments">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddSupplierAndPayments.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddSupplierAndPayments.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmacyApi.DataBase.Migrations.AddSupplierAndPayments.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
     </members>
 </doc>

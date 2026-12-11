@@ -178,6 +178,9 @@ namespace PharmacyApi.DataBase.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<int?>("PaymentId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("ProductBatchId")
                         .HasColumnType("int");
 
@@ -190,6 +193,9 @@ namespace PharmacyApi.DataBase.Migrations
                     b.Property<string>("ReferenceNumber")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("SupplierId")
+                        .HasColumnType("int");
+
                     b.Property<int>("Type")
                         .HasColumnType("int");
 
@@ -197,11 +203,46 @@ namespace PharmacyApi.DataBase.Migrations
 
                     b.HasIndex("AdjustmentReasonId");
 
+                    b.HasIndex("PaymentId");
+
                     b.HasIndex("ProductBatchId");
 
                     b.HasIndex("ProductId");
 
+                    b.HasIndex("SupplierId");
+
                     b.ToTable("InventoryTransactions");
+                });
+
+            modelBuilder.Entity("PharmacyApi.Entities.Payment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateOnly>("DueDate")
+                        .HasColumnType("date");
+
+                    b.Property<decimal>("PaidAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateOnly>("PurchaseDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Supplier")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Payments");
                 });
 
             modelBuilder.Entity("PharmacyApi.Entities.Product", b =>
@@ -326,6 +367,27 @@ namespace PharmacyApi.DataBase.Migrations
                     b.ToTable("ProductTypes");
                 });
 
+            modelBuilder.Entity("PharmacyApi.Entities.Supplier", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Suppliers");
+                });
+
             modelBuilder.Entity("PharmacyApi.Entities.UnitOfMeasurement", b =>
                 {
                     b.Property<int>("Id")
@@ -354,6 +416,11 @@ namespace PharmacyApi.DataBase.Migrations
                         .HasForeignKey("AdjustmentReasonId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("PharmacyApi.Entities.Payment", "Payment")
+                        .WithMany("Transactions")
+                        .HasForeignKey("PaymentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("PharmacyApi.Entities.ProductBatch", "ProductBatch")
                         .WithMany("InventoryTransactions")
                         .HasForeignKey("ProductBatchId")
@@ -365,11 +432,20 @@ namespace PharmacyApi.DataBase.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("PharmacyApi.Entities.Supplier", "Supplier")
+                        .WithMany("InventoryTransactions")
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("AdjustmentReason");
+
+                    b.Navigation("Payment");
 
                     b.Navigation("Product");
 
                     b.Navigation("ProductBatch");
+
+                    b.Navigation("Supplier");
                 });
 
             modelBuilder.Entity("PharmacyApi.Entities.Product", b =>
@@ -420,6 +496,11 @@ namespace PharmacyApi.DataBase.Migrations
                     b.Navigation("Products");
                 });
 
+            modelBuilder.Entity("PharmacyApi.Entities.Payment", b =>
+                {
+                    b.Navigation("Transactions");
+                });
+
             modelBuilder.Entity("PharmacyApi.Entities.Product", b =>
                 {
                     b.Navigation("Batches");
@@ -435,6 +516,11 @@ namespace PharmacyApi.DataBase.Migrations
             modelBuilder.Entity("PharmacyApi.Entities.ProductType", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("PharmacyApi.Entities.Supplier", b =>
+                {
+                    b.Navigation("InventoryTransactions");
                 });
 
             modelBuilder.Entity("PharmacyApi.Entities.UnitOfMeasurement", b =>
